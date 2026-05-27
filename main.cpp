@@ -25,14 +25,9 @@ int main()
     
 
 
-    for (int i = 0; i<5; i++)
+    for (int i = 0; i<10; i++)
     {
         list.push_back(arr[i]);
-    }
-
-    for (int i = 0; i<5; i++)
-    {
-        list.push_front(arr[i]);
     }
 
     /*

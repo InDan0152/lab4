@@ -10,6 +10,15 @@ bool Node::operator<=(const Node& r_N) const
     return false;
 }
 
+bool Node::operator>=(const Node& r_N) const
+{
+    if (m_Data >= r_N.m_Data)
+    {
+        return true;
+    }
+    return false;
+}
+
 bool Node::operator<(const Node& r_N) const
 {
     if (m_Data < r_N.m_Data)
@@ -152,33 +161,34 @@ void List::sort()
     new_last->pNext = &Tail;
     Tail.pPrev = new_last;
 }
-
+//                     3 4 31 1 5
+//                  3 4          31 1 5 (1 5 31)
+//                 (3 4)       31 3      1 5
+//                            (3 31)    (1 5)
+// (3 31)  (5)
+// (31) (5)
 
 Node* List::merge(Node* left, Node* right)
 {
-    if (left == nullptr) return right;
-    if (right == nullptr) return left;
-
-    Node* result = nullptr;
+    if (left==nullptr) return right;
+    if (right==nullptr) return left;
 
     if (*left <= *right)
     {
-        result = left;
-        result->pNext = merge(left->pNext, right);
-        if (result->pNext != nullptr)
-            result->pNext->pPrev = result;
+        left->pNext = merge(left->pNext, right);
+        if (left->pNext)
+            left->pNext->pPrev = left;
+        left->pPrev= nullptr;
+        return left;    
     }
-
     else
     {
-        result = right;
-        result->pNext = merge(left, right->pNext);
-        if (result->pNext != nullptr)
-            result->pNext->pPrev = result;
+        right->pNext = merge(left, right->pNext);
+        if (right->pNext)
+            right->pNext->pPrev = right;
+        right->pPrev= nullptr;
+        return right;    
     }
-
-    result->pPrev = nullptr;
-    return result;
 }
 
 
@@ -218,7 +228,6 @@ Node* List::middle(Node* start)
         car_2 = car_2->pNext->pNext;
     }
 }
-
 
 
 std::ostream& operator<<(std::ostream& out, const List& l)
@@ -270,7 +279,7 @@ std::istream& operator>>(std::istream& in, List& l)
 
         if (!in) return in;
 
-        l.push_front(Circle(r, x, y));
+        l.push_back(Circle(r, x, y));
     }
 
     return in;

@@ -22,7 +22,9 @@ class Node
         if (pNext) pNext->pPrev = pPrev;
         pPrev = pNext = nullptr;
     }
+    double getRadius(){ return m_Data.getRadius();}
     bool operator<=(const Node& r_N) const;
+    bool operator>=(const Node& r_N) const;
     bool operator<(const Node& r_N) const;
     friend class List;
     
@@ -49,7 +51,7 @@ class List
         delete_all();
     }
     
-
+// написать итератор как в 3-ей лабе. машинный эпсилан(определение), как работает merge.
     void push_front(const Circle& new_Circle);
     void push_back(const Circle& new_Circle);
     bool delete_search(const Circle& search_Circle);

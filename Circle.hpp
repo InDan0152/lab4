@@ -29,9 +29,11 @@ class Circle
     center.x=x;
     center.y=y;
     }
+    double getRadius(){ return radius;}
 
     bool operator==(const Circle& l_C) const; 
     bool operator<=(const Circle& r_C) const;
+    bool operator>=(const Circle& r_C) const;
     bool operator<(const Circle& r_C) const;
     
     friend std::ostream& operator<<(std::ostream& out, const List& l);
